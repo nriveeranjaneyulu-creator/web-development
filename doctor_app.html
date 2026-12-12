@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Appointment</title>
+    <style>
+        
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f0f8ff;
+}
+
+header {
+    background-color: #0077b6;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background-color: #023e8a;
+    text-align: center;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+}
+
+.container {
+    width: 350px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+
+h2 {
+    text-align: center;
+    color: #0077b6;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #0077b6;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #023e8a;
+}
+
+footer {
+    text-align: center;
+    background-color: #023e8a;
+    color: white;
+    padding: 15px;
+}
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>HealthCare Clinic</h1>
+        <p>Your Health, Our Priority</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Doctors</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <section class="container">
+        <h2>Book a Doctor Appointment</h2>
+
+        <form>
+            <label>Patient Name</label>
+            <input type="text" placeholder="Enter your name">
+
+            <label>Email</label>
+            <input type="email" placeholder="Enter your email">
+
+            <label>Phone Number</label>
+            <input type="tel" placeholder="Enter phone number">
+
+            <label>Select Doctor</label>
+            <select>
+                <option>Dr. Ravi - General Physician</option>
+                <option>Dr. Priya - Cardiologist</option>
+                <option>Dr. Kumar - Dentist</option>
+            </select>
+
+            <label>Appointment Date</label>
+            <input type="date">
+
+            <label>Appointment Time</label>
+            <input type="time">
+
+            <button type="submit">Book Appointment</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 HealthCare Clinic | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>

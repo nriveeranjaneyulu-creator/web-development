@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PageTurner Book Store</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f5ef;
+      color: #222;
+      line-height: 1.6;
+    }
+    a { color: #0f5257; text-decoration: none; }
+    ul { list-style: none; }
+    h1 { font-size: 36px; margin-bottom: 10px; }
+    h2 { font-size: 28px; margin-bottom: 14px; }
+    h3 { font-size: 18px; margin-bottom: 4px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 6%;
+      background: #0f5257;
+      color: white;
+    }
+    .logo { font-size: 28px; font-weight: bold; color: white; }
+    nav ul { display: flex; gap: 8px; }
+    nav a {
+      display: block;
+      padding: 8px 16px;
+      color: white;
+      border-radius: 6px;
+    }
+    nav a:hover, nav a:focus { background: #1b6f75; }
+    main section { scroll-margin-top: 90px; }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    .page-title { margin-bottom: 30px; }
+    .page-title p { color: gray; }
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      background: #f2b134;
+      color: #222;
+      font-weight: bold;
+      border: 0;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .btn:hover { background: #d99a1f; }
+    footer {
+      padding: 24px;
+      text-align: center;
+      background: #222;
+      color: white;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .info-box {
+      padding: 24px;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+    .section-gap { margin-top: 50px; }
+    .about-text { max-width: 700px; margin-bottom: 14px; }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .member {
+      padding: 20px;
+      text-align: center;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+    .avatar {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 10px;
+      line-height: 70px;
+      background: #0f5257;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      border-radius: 50%;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .book-card {
+      padding: 16px;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+    .book-card:hover { box-shadow: 0 6px 16px rgba(0,0,0,.15); }
+    .cover {
+      display: flex;
+      align-items: flex-end;
+      min-height: 180px;
+      padding: 14px;
+      margin-bottom: 12px;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 4px 8px 8px 4px;
+      border-left: 8px solid rgba(0,0,0,.25);
+    }
+    .teal { background: #0f5257; }
+    .navy { background: #22305a; }
+    .plum { background: #6b2d5c; }
+    .green { background: #3f7d4e; }
+    .coral { background: #e4572e; }
+    .mustard { background: #f2b134; color: #222; }
+    .author { color: gray; font-size: 14px; }
+    .category {
+      display: inline-block;
+      margin: 6px 0;
+      padding: 2px 10px;
+      background: #ffe9b3;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .price { font-size: 18px; font-weight: bold; margin-bottom: 10px; }
+    .btn-dark { background: #0f5257; color: white; }
+    .btn-dark:hover { background: #0a3b3f; }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .contact-form label {
+      display: block;
+      margin: 14px 0 6px;
+      font-weight: bold;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #999;
+      border-radius: 6px;
+      font-size: 16px;
+      font-family: Arial, sans-serif;
+    }
+    .contact-form textarea { height: 120px; }
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: 2px solid #0f5257;
+    }
+    .contact-form .btn { margin-top: 16px; }
+
+    @media (max-width: 800px) {
+      header { flex-direction: column; gap: 10px; }
+      nav ul { flex-wrap: wrap; justify-content: center; }
+      .info-grid, .book-grid, .contact-layout { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <a href="#top" class="logo">PageTurner</a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#books">Books</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container" id="books">
+      <div class="page-title">
+        <h1>Book Catalogue</h1>
+        <p>Browse all the books available in our store.</p>
+      </div>
+      <div class="book-grid">
+        <article class="book-card">
+          <div class="cover teal">The Quiet Orchard</div>
+          <h3>The Quiet Orchard</h3>
+          <p class="author">by Meera Nair</p>
+          <span class="category">Fiction</span>
+          <p class="price">₹349</p>
+          <a href="#contact" class="btn btn-dark">Enquire</a>
+        </article>
+        <article class="book-card">
+          <div class="cover mustard">Code in Plain English</div>
+          <h3>Code in Plain English</h3>
+          <p class="author">by Arjun Rao</p>
+          <span class="category">Programming</span>
+          <p class="price">₹449</p>
+          <a href="#contact" class="btn btn-dark">Enquire</a>
+        </article>
+        <article class="book-card">
+          <div class="cover navy">Midnight on the Ghats</div>
+          <h3>Midnight on the Ghats</h3>
+          <p class="author">by Kavya Iyer</p>
+          <span class="category">Fiction</span>
+          <p class="price">₹299</p>
+          <a href="#contact" class="btn btn-dark">Enquire</a>
+        </article>
+        <article class="book-card">
+          <div class="cover plum">Small Habits, Big Days</div>
+          <h3>Small Habits, Big Days</h3>
+          <p class="author">by Rohan Sethi</p>
+          <span class="category">Self-help</span>
+          <p class="price">₹275</p>
+          <a href="#contact" class="btn btn-dark">Enquire</a>
+        </article>
+        <article class="book-card">
+          <div class="cover green">Maps of Lost Rivers</div>
+          <h3>Maps of Lost Rivers</h3>
+          <p class="author">by Tara Menon</p>
+          <span class="category">Science</span>
+          <p class="price">₹399</p>
+          <a href="#contact" class="btn btn-dark">Enquire</a>
+        </article>
+        <article class="book-card">
+          <div class="cover coral">The Maths Detective</div>
+          <h3>The Maths Detective</h3>
+          <p class="author">by Imran Qureshi</p>
+          <span class="category">Science</span>
+          <p class="price">₹199</p>
+          <a href="#contact" class="btn btn-dark">Enquire</a>
+        </article>
+        <article class="book-card">
+          <div class="cover navy">Letters to a Young Engineer</div>
+          <h3>Letters to a Young Engineer</h3>
+          <p class="author">by S. Lakshmi</p>
+          <span class="category">Biography</span>
+          <p class="price">₹325</p>
+          <a href="#contact" class="btn btn-dark">Enquire</a>
+        </article>
+        <article class="book-card">
+          <div class="cover teal">Salt and Monsoon</div>
+          <h3>Salt and Monsoon</h3>
+          <p class="author">by Devika Rao</p>
+          <span class="category">Fiction</span>
+          <p class="price">₹249</p>
+          <a href="#contact" class="btn btn-dark">Enquire</a>
+        </article>
+        <article class="book-card">
+          <div class="cover plum">Startup in a Notebook</div>
+          <h3>Startup in a Notebook</h3>
+          <p class="author">by Nikhil Verma</p>
+          <span class="category">Business</span>
+          <p class="price">₹379</p>
+          <a href="#contact" class="btn btn-dark">Enquire</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="container" id="about">
+      <div class="page-title">
+        <h1>About Us</h1>
+        <p>The story behind PageTurner.</p>
+      </div>
+      <p class="about-text">
+        PageTurner is a small online book store created as a student mini project.
+        Our goal is to make it easy for readers to discover books they will enjoy,
+        from exciting novels to useful programming guides.
+      </p>
+      <p class="about-text">
+        This website was built using only HTML and CSS to practise page structure,
+        layout and styling.
+      </p>
+
+      <h2 class="section-gap">Our Mission</h2>
+      <div class="info-grid">
+        <div class="info-box">
+          <h3>Inspire Reading</h3>
+          <p>Help more people enjoy books every day.</p>
+        </div>
+        <div class="info-box">
+          <h3>Easy Discovery</h3>
+          <p>Clear pages that make finding a book simple.</p>
+        </div>
+        <div class="info-box">
+          <h3>Learn by Building</h3>
+          <p>Practise real web design skills as a team.</p>
+        </div>
+      </div>
+
+      <h2 class="section-gap">Our Team</h2>
+      <div class="team-grid">
+        <div class="member">
+          <div class="avatar">1</div>
+          <h3>Person 1</h3>
+          <p>Home Page</p>
+        </div>
+        <div class="member">
+          <div class="avatar">2</div>
+          <h3>Person 2</h3>
+          <p>Book Catalogue</p>
+        </div>
+        <div class="member">
+          <div class="avatar">3</div>
+          <h3>Person 3</h3>
+          <p>About Us</p>
+        </div>
+        <div class="member">
+          <div class="avatar">4</div>
+          <h3>Person 4</h3>
+          <p>Contact Us</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="contact">
+      <div class="page-title">
+        <h1>Contact Us</h1>
+        <p>Have a question or a book request? Send us a message.</p>
+      </div>
+      <div class="contact-layout">
+        <section class="info-box">
+          <h2>Get in Touch</h2>
+          <p><strong>Email:</strong> anji1234@gmail.com</p>
+          <p><strong>Phone:</strong> +91 12345678</p>
+          <p><strong>Address:</strong> Book Street, Hyderabad, India</p>
+          <p><strong>Hours:</strong> Mon to Sat, 10 AM to 7 PM</p>
+        </section>
+        <section class="info-box">
+          <h2>Send a Message</h2>
+          <form class="contact-form" action="mailto:Anji1234@gmail.com" method="post" enctype="text/plain">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Write your message here" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Book Store | Anji-Mini Project</p>
+  </footer>
+</body>
+</html>
